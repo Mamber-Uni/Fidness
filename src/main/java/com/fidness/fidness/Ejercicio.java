@@ -2,16 +2,27 @@ package com.fidness.fidness;
 
 public class Ejercicio {
 
+    protected int idEjercicio;
     protected String nombre;
     protected String tipo;
     protected String descripcion;
     protected String instrucciones;
 
-    public Ejercicio(String nombre, String tipo, String descripcion, String instrucciones) {
+    public Ejercicio(String nombre, String tipo,
+            String descripcion, String instrucciones) {
+
         this.nombre = nombre;
         this.tipo = tipo;
         this.descripcion = descripcion;
         this.instrucciones = instrucciones;
+    }
+
+    public int getIdEjercicio() {
+        return idEjercicio;
+    }
+
+    public void setIdEjercicio(int idEjercicio) {
+        this.idEjercicio = idEjercicio;
     }
 
     public String getNombre() {
@@ -31,6 +42,7 @@ public class Ejercicio {
     }
 
     public String mostrarInformacion() {
+
         return "Nombre: " + nombre
                 + "\nTipo: " + tipo
                 + "\nDescripción: " + descripcion

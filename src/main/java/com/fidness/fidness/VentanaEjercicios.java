@@ -72,6 +72,7 @@ private void cargarEjercicios(String tipo) {
         btnVolver.addActionListener(this::btnVolverActionPerformed);
 
         jButton2.setText("Volver");
+        jButton2.addActionListener(this::jButton2ActionPerformed);
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
@@ -152,6 +153,11 @@ for (Ejercicio ejercicio : ejercicios) {
     }
 }        // TODO add your handling code here:
     }//GEN-LAST:event_btnVolverActionPerformed
+
+    private void jButton2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton2ActionPerformed
+MenuPrincipal menu = new MenuPrincipal();
+menu.setVisible(true);        // TODO add your handling code here:
+    }//GEN-LAST:event_jButton2ActionPerformed
 
     /**
      * @param args the command line arguments

@@ -9,7 +9,8 @@ package com.fidness.fidness;
  * @author Jossue
  */
 public class VerRutinas extends javax.swing.JFrame {
-    
+    private java.util.ArrayList<Rutina> rutinasCargadas =
+        new java.util.ArrayList<>();
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(VerRutinas.class.getName());
 
     /**
@@ -19,14 +20,31 @@ public class VerRutinas extends javax.swing.JFrame {
     initComponents();
 
     cargarRutinas();
-}
-private void cargarRutinas() {
+ }   
+    private void cargarRutinas() {
 
     javax.swing.DefaultListModel<String> modelo =
             new javax.swing.DefaultListModel<>();
 
-    for (Rutina rutina : GestorRutinas.obtenerRutinas()) {
-        modelo.addElement(rutina.getNombreRutina());
+    rutinasCargadas.clear();
+
+    try {
+
+        rutinasCargadas = GestorRutinas.obtenerRutinas();
+
+        for (Rutina rutina : rutinasCargadas) {
+
+            modelo.addElement(rutina.getNombreRutina());
+        }
+
+    } catch (Exception e) {
+
+        javax.swing.JOptionPane.showMessageDialog(
+                this,
+                e.getMessage(),
+                "Error",
+                javax.swing.JOptionPane.ERROR_MESSAGE
+        );
     }
 
     listaRutinas.setModel(modelo);
@@ -111,7 +129,7 @@ if (posicion == -1) {
     return;
 }
 
-Rutina rutina = GestorRutinas.obtenerRutinas().get(posicion);
+Rutina rutina = rutinasCargadas.get(posicion);
 
 javax.swing.JOptionPane.showMessageDialog(
         this,

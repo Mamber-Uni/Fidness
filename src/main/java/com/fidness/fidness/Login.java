@@ -99,42 +99,51 @@ public class Login extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void btnIniciarSesionActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnIniciarSesionActionPerformed
-String usuarioIngresado = txtUsuario.getText();
-String contrasenaIngresada = new String(txtContrasena.getPassword());
+String usuarioIngresado = txtUsuario.getText().trim();
 
-Usuario usuario = new Usuario(
-        "Usuario Fidness",
-        "admin",
-        "1234"
-);
+String contrasenaIngresada =
+        new String(txtContrasena.getPassword());
 
 try {
 
-    if (usuario.iniciarSesion(usuarioIngresado, contrasenaIngresada)) {
+    if (usuarioIngresado.isEmpty()
+            || contrasenaIngresada.isEmpty()) {
 
-    javax.swing.JOptionPane.showMessageDialog(
-            this,
-            "Bienvenido a Fidness"
-    );
+        javax.swing.JOptionPane.showMessageDialog(
+                this,
+                "Complete todos los campos."
+        );
 
-    MenuPrincipal menu = new MenuPrincipal();
-    menu.setVisible(true);
+        return;
+    }
 
-    this.dispose();
-} else {
+    if (ClienteFidness.iniciarSesion(
+            usuarioIngresado, contrasenaIngresada)) {
+
+        javax.swing.JOptionPane.showMessageDialog(
+                this,
+                "Bienvenido a Fidness"
+        );
+
+        MenuPrincipal menu = new MenuPrincipal();
+        menu.setVisible(true);
+
+        this.dispose();
+
+    } else {
 
         javax.swing.JOptionPane.showMessageDialog(
                 this,
                 "Usuario o contraseña incorrectos."
         );
-
     }
 
 } catch (Exception e) {
 
     javax.swing.JOptionPane.showMessageDialog(
             this,
-            e.getMessage()
+            "Error de conexión con el servidor: "
+            + e.getMessage()
     );
 }        // TODO add your handling code here:
     }//GEN-LAST:event_btnIniciarSesionActionPerformed

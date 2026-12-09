@@ -165,31 +165,40 @@ for (Ejercicio ejercicio : ejercicios) {
     }//GEN-LAST:event_btnAgregarEjercicioActionPerformed
 
     private void btnGuardarRutinaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnGuardarRutinaActionPerformed
-String nombreRutina = txtNombreRutina.getText();
+String nombreRutina = txtNombreRutina.getText().trim();
 
 try {
 
     if (nombreRutina.isEmpty()) {
-        throw new Exception("Debe escribir un nombre para la rutina.");
+
+        throw new Exception(
+                "Debe escribir un nombre para la rutina.");
     }
 
     if (rutinaActual.getListaEjercicios().isEmpty()) {
-        throw new Exception("Debe agregar al menos un ejercicio.");
+
+        throw new Exception(
+                "Debe agregar al menos un ejercicio.");
     }
 
     Rutina rutinaGuardada = new Rutina(nombreRutina);
 
-    for (Ejercicio ejercicio : rutinaActual.getListaEjercicios()) {
+    for (Ejercicio ejercicio :
+            rutinaActual.getListaEjercicios()) {
+
         rutinaGuardada.agregarEjercicio(ejercicio);
     }
 
     GestorRutinas.guardarRutina(rutinaGuardada);
-    
+
     javax.swing.JOptionPane.showMessageDialog(
             this,
             "Rutina guardada correctamente.\n\n"
             + rutinaGuardada.mostrarRutina()
     );
+
+    txtNombreRutina.setText("");
+    rutinaActual.getListaEjercicios().clear();
 
 } catch (Exception e) {
 

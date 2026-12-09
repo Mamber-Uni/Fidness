@@ -99,6 +99,7 @@ this.dispose();        // TODO add your handling code here:
     }//GEN-LAST:event_btnCrearRutinaActionPerformed
 
     private void btnCerrarSesionActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCerrarSesionActionPerformed
+ClienteFidness.cerrarSesion();
 Login login = new Login();
 login.setVisible(true);
 
